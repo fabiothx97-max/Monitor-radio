@@ -43,6 +43,8 @@ jobs:
               avisar("Monitor iniciado em " + agora())
               fim = time.time() + 5.7 * 3600
               tocando = False
+              na_lista = False
+              anterior = None
               falhas = 0
               while time.time() < fim:
                   try:
@@ -52,18 +54,29 @@ jobs:
                       if "últimas músicas" not in texto:
                           raise Exception("página diferente do esperado")
                       # só o trecho da música atual, antes do histórico e do Top Mix
-                      atual = texto.split("últimas músicas")[0]
-                      print(agora(), " | ".join(atual.split("\n")[-12:]), flush=True)
+                      atual, resto = texto.split("últimas músicas", 1)
+                      lista = resto.split("veja também")[0].split("top mix")[0][:300]
+                      print(agora(), "ATUAL:", " | ".join(atual.split("\n")[-12:]), flush=True)
+                      print("LISTA:", " | ".join(lista.split("\n")), flush=True)
                       achou = musica in atual
                       if achou and not tocando:
-                          avisar("TOCANDO: " + musica + " em " + agora())
+                          if anterior:
+                              avisar("TOCANDO: " + musica + ". Começou no site entre " + anterior + " e " + agora())
+                          else:
+                              avisar("TOCANDO: " + musica + ", já no ar em " + agora() + " (início desconhecido)")
+                      ja_tocou = musica in lista
+                      if ja_tocou and not na_lista and not achou and not tocando:
+                          avisar("JÁ TOCOU: " + musica + " apareceu na lista, visto em " + agora())
                       tocando = achou
+                      na_lista = ja_tocou
+                      anterior = agora()
                       falhas = 0
                   except Exception as erro:
                       print("Erro:", erro, flush=True)
                       falhas += 1
+                      anterior = None
                       if falhas == 10:
                           avisar("Atenção: o monitor não está conseguindo ler o site")
-                  time.sleep(30)
+                  time.sleep(5)
           FIM
           python monitor.py
