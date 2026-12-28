@@ -9,7 +9,7 @@ concurrency:
   group: monitor-mix
 
 env:
-  CANAL: "mixgta"
+  CANAL: "TROQUE-POR-UM-NOME-SECRETO"
   MUSICA: "flower in a hurricane"
 
 jobs:
@@ -56,7 +56,10 @@ jobs:
                       # só o trecho da música atual, antes do histórico e do Top Mix
                       atual, resto = texto.split("últimas músicas", 1)
                       lista = resto.split("veja também")[0].split("top mix")[0][:300]
-                      print(agora(), "ATUAL:", " | ".join(atual.split("\n")[-12:]), flush=True)
+                      linhas = [l.strip() for l in atual.split("volume")[0].split("\n") if l.strip()]
+                      topo = [i for i, l in enumerate(linhas) if "106.3 fm" in l]
+                      nome = linhas[topo[-1] + 1:] if topo else linhas[-2:]
+                      print(agora(), "\033[1mATUAL: " + " - ".join(nome) + "\033[0m", flush=True)
                       print("LISTA:", " | ".join(lista.split("\n")), flush=True)
                       achou = musica in atual
                       if achou and not tocando:
