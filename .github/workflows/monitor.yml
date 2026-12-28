@@ -9,7 +9,7 @@ concurrency:
   group: monitor-mix
 
 env:
-  CANAL: "TROQUE-POR-UM-NOME-SECRETO"
+  CANAL: "mixgta"
   MUSICA: "flower in a hurricane"
 
 jobs:
