@@ -44,6 +44,7 @@ jobs:
               fim = time.time() + 5.7 * 3600
               tocando = False
               na_lista = False
+              ultimo = None
               anterior = None
               falhas = 0
               while time.time() < fim:
@@ -59,8 +60,9 @@ jobs:
                       linhas = [l.strip() for l in atual.split("volume")[0].split("\n") if l.strip()]
                       topo = [i for i, l in enumerate(linhas) if "106.3 fm" in l]
                       nome = linhas[topo[-1] + 1:] if topo else linhas[-2:]
-                      print(agora(), "\033[1mATUAL: " + " - ".join(nome) + "\033[0m", flush=True)
-                      print("LISTA:", " | ".join(lista.split("\n")), flush=True)
+                      if nome != ultimo:
+                          print(agora(), "\033[1;33mATUAL: " + " - ".join(nome) + "\033[0m", flush=True)
+                          ultimo = nome
                       achou = musica in atual
                       if achou and not tocando:
                           if anterior:
